@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RankForge Editor</title>
+<meta name="description" content="Edit and export RankForge rank definitions in a browser-friendly interface.">
+<meta property="og:title" content="RankForge Editor">
+<meta property="og:description" content="Edit and export RankForge rank definitions in a browser-friendly interface.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/lib/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/lib/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/editor/editor.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header><nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main"><div class="container">
+<a href="/" class="navbar-brand d-flex align-items-center gap-2"><img width="51" height="32" src="/assets/img/icon.png" alt="" class="nav-icon"><img width="164" height="22" src="/assets/img/logo.png" alt="RankForge" class="nav-logo-img"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navLinks"><ul class="navbar-nav ms-auto gap-lg-3"><li class="nav-item"><a class="nav-link" href="/">Home</a></li><li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="/editor/">Editor</a></li><li class="nav-item"><a class="nav-link" href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li class="nav-item"><a class="nav-link" href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li></ul></div>
+</div></nav></header>
+
+    <div class="editor-shell">
+        <aside class="editor-sidebar" aria-label="Rank editor navigation">
+            <h2>Rank Editor</h2>
+            <p>Manage the imported <code>ranks.yml</code> structure.</p>
+            <label class="editor-label" for="defaultRank">Default rank</label>
+            <input class="editor-input" id="defaultRank" type="text" value="Guest">
+            <div class="editor-rank-list" id="rankList"></div>
+            <div class="editor-sidebar-actions">
+                <button class="btn btn-primary" id="addRank" type="button"><i class="fa-solid fa-plus"></i> Add rank</button>
+                <button class="btn btn-secondary" id="resetDraft" type="button"><i class="fa-solid fa-rotate-left"></i> Reset draft</button>
+            </div>
+        </aside>
+
+        <main class="editor-main" id="main">
+            <div class="editor-toolbar">
+                <div>
+                    <h1>Configure progression</h1>
+                    <p>Shape the same nested rank structure used by RankForge.</p>
+                </div>
+                <div class="editor-toolbar-actions">
+                    <button class="btn btn-secondary" id="importYaml" type="button"><i class="fa-solid fa-upload"></i> Import YAML</button>
+                    <input type="file" id="importFile" accept=".yml,.yaml" hidden aria-label="YAML file to import">
+                    <button class="btn btn-secondary" id="copyYaml" type="button"><i class="fa-regular fa-copy"></i> Copy YAML</button>
+                    <button class="btn btn-secondary" id="saveDraft" type="button"><i class="fa-solid fa-floppy-disk"></i> Save draft</button>
+                    <button class="btn btn-primary" id="exportYaml" type="button"><i class="fa-solid fa-download"></i> Export YAML</button>
+                </div>
+            </div>
+            <div class="editor-status" id="editorStatus" role="status" aria-live="polite"></div>
+            <div class="editor-notice"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> This is a client-side editor. Drafts stay in this browser; use <strong>Export YAML</strong> to download a file for <code>plugins/RankForge/ranks.yml</code>, or <strong>Import YAML</strong> to load an existing configuration file. The source file is never changed automatically.</div>
+            
+            <!-- View Mode Switcher Tabs -->
+            <div class="nav nav-pills gap-2 mb-4" role="tablist">
+<button class="nav-link active" id="tabVisual" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#visualViewContent" aria-controls="visualViewContent" aria-selected="true"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Visual Editor</button>
+<button class="nav-link" id="tabYaml" type="button" role="tab" data-bs-toggle="pill" data-bs-target="#yamlViewContent" aria-controls="yamlViewContent" aria-selected="false" tabindex="-1"><i class="fa-solid fa-code" aria-hidden="true"></i> YAML Preview</button>
+</div>
+<div class="tab-content">
+
+            <!-- Visual Editor View -->
+            <div class="tab-pane fade show active" id="visualViewContent" role="tabpanel" aria-labelledby="tabVisual">
+                <div class="editor-empty" id="editorEmpty" hidden>No rank selected.</div>
+                <form id="rankForm" autocomplete="off"></form>
+            </div>
+
+            <!-- YAML Preview View -->
+            <div class="tab-pane fade" id="yamlViewContent" role="tabpanel" aria-labelledby="tabYaml">
+                <div class="editor-card">
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+                        <h2>ranks.yml Live Preview</h2>
+                        <button class="btn btn-secondary btn-sm" id="previewCopyBtn" type="button"><i class="fa-regular fa-copy"></i> Copy YAML</button>
+                    </div>
+                    <p>Real-time YAML representation of your configuration ready for <code>plugins/RankForge/ranks.yml</code>.</p>
+                    <pre class="yaml-output" tabindex="0"><code id="yamlPreviewCode">default-rank: Guest
+ranks:
+  Guest:
+    display-name: "&7[Guest]"
+    weight: 0
+    requirements: []
+    rewards: []</code></pre>
+                </div>
+            </div>
+        </div>
+</main>
+    </div>
+<div class="modal fade" id="resetModal" tabindex="-1" aria-labelledby="resetTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+<div class="modal-header"><h2 class="modal-title fs-5" id="resetTitle">Reset draft?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+<div class="modal-body">Reset this browser draft to the imported ranks.yml values?</div>
+<div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Keep draft</button><button type="button" class="btn btn-danger" id="confirmReset" data-bs-dismiss="modal">Reset draft</button></div></div></div></div>
+<footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-6"><img src="/assets/img/logo.png" alt="RankForge" width="164" height="22"><p class="mt-3">Custom GUI rank progression for Paper and Spigot servers.</p></div><div class="col-6 col-sm-4 col-lg-2"><h2>Project</h2><ul><li><a href="/">Home</a></li><li><a href="/#showcase">Screenshots</a></li><li><a href="/editor/">Rank editor</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Wiki</h2><ul><li><a href="/wiki/">Getting started</a></li><li><a href="/wiki/commands/">Commands</a></li><li><a href="/wiki/configuration/">Configuration</a></li><li><a href="/wiki/api/">API</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Community</h2><ul><li><a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://github.com/JoshuaOP/RankForge/issues" target="_blank" rel="noopener noreferrer">Issues</a></li><li><a href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats</a></li><li><a href="https://www.spigotmc.org/resources/%E2%9C%A6rankforge-%E2%9A%A1-advanced-custom-gui-rank-system-requirements.134929/" target="_blank" rel="noopener noreferrer">SpigotMC</a></li></ul></div></div><p class="legal">&copy; 2026 RankForge. Developed by JoshuaOP. Licensed under <a href="/LICENSE">MIT</a>. Not affiliated with Mojang or Microsoft.</p></div></footer>
+<button class="btn btn-primary to-top" id="toTop" type="button" aria-label="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<script src="/assets/lib/bootstrap.bundle.min.js" defer></script>
+<script src="/assets/lib/js-yaml.min.js" defer></script>
+<script src="/js/main.js" defer></script>
+<script src="/editor/editor.js" defer></script>
+</body>
+</html>

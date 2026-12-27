@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RankForge - Home</title>
+<meta name="description" content="A modular, production-ready Minecraft rank management plugin for Paper and Spigot with custom GUIs, Vault integration, and dynamic progression requirements.">
+<meta property="og:title" content="RankForge - Advanced Minecraft Rank Management">
+<meta property="og:description" content="Elevate your Minecraft server progression with fully customizable GUIs, Vault/LuckPerms integration, and dynamic requirements.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/lib/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/lib/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+<header><nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main"><div class="container">
+<a href="/" class="navbar-brand d-flex align-items-center gap-2"><img width="51" height="32" src="/assets/img/icon.png" alt="" class="nav-icon"><img width="164" height="22" src="/assets/img/logo.png" alt="RankForge" class="nav-logo-img"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navLinks"><ul class="navbar-nav ms-auto gap-lg-3"><li class="nav-item"><a class="nav-link active" aria-current="page" href="/">Home</a></li><li class="nav-item"><a class="nav-link" href="/wiki/">Wiki</a></li><li class="nav-item"><a class="nav-link" href="/editor/">Editor</a></li><li class="nav-item"><a class="nav-link" href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li class="nav-item"><a class="nav-link" href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li></ul></div>
+</div></nav></header>
+
+    <!-- Hero Section -->
+    <main id="main">
+<section class="hero"><div class="container"><div class="row align-items-center gy-5 gx-lg-5"><div class="col-lg-6 text-center text-lg-start">
+<p class="version-pill">v3.8 now available</p><h1>Forge your server’s <span>rank ladder</span></h1><p class="hero-lead">Advanced Custom GUI Rank System & Requirements. Elevate your Minecraft server progression on Paper and Spigot with fully customizable GUIs, economy hooks, and dynamic ranks.</p><div class="hero-btns d-flex flex-wrap justify-content-center justify-content-lg-start gap-3">
+                <a href="https://www.spigotmc.org/resources/%E2%9C%A6rankforge-%E2%9A%A1-advanced-custom-gui-rank-system-requirements.134929/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-download"></i> Download Plugin
+                </a>
+                <a href="/wiki/" class="btn btn-secondary btn-lg">
+                    <i class="fa-solid fa-book"></i> Read the Wiki
+                </a>
+                <a href="/editor/" class="btn btn-secondary btn-lg">
+                    <i class="fa-solid fa-pen-to-square"></i> Open Editor
+                </a>
+            </div>
+<ul class="facts"><li>Minecraft 1.20+</li><li>Java 21+</li><li>Paper &amp; Spigot</li><li>MIT licensed</li></ul></div>
+<div class="col-lg-6"><figure class="window"><img src="/assets/img/artg.webp" alt="RankForge animated rank tree menu" width="670" height="508" class="img-fluid shot" fetchpriority="high"><figcaption>The <code>/rank</code> menu in game</figcaption></figure></div></div>
+<div class="ladder"><p class="small text-start mb-2" style="color:var(--text-muted)">Sample progression from the editor. Select a rank to see its requirements.</p><div class="ladder-track" role="group" aria-label="Sample ranks"><button type="button" class="ladder-step" style="--c:#aaaaaa;height:44px" aria-pressed="true" data-info="Guest: the default starting rank. No requirements to hold.">Guest</button><button type="button" class="ladder-step" style="--c:#55ff55;height:58px" aria-pressed="false" data-info="Member: $5,000, XP level 10, 1hr playtime, 25 mob kills, 200 block breaks.">Member</button><button type="button" class="ladder-step" style="--c:#5555ff;height:72px" aria-pressed="false" data-info="Builder: $15,000, XP level 25, 5hr playtime, 100 mob kills, 2,000 block breaks, intro quest, 100 jumps.">Builder</button><button type="button" class="ladder-step" style="--c:#ffaa00;height:86px" aria-pressed="false" data-info="Expert: $50,000, XP level 50, 20hr playtime, 500 mob kills, 10,000 block breaks, 5 diamonds, two quests, Overworld.">Expert</button><button type="button" class="ladder-step" style="--c:#ff5555;height:100px" aria-pressed="false" data-info="Elite: $100,000, XP level 100, 4d 4hr playtime, 2,000 mob kills, 50,000 block breaks, 1 nether star, three quests.">Elite</button></div><div class="ladder-info" id="ladderInfo" aria-live="polite">Guest: the default starting rank. No requirements to hold.</div></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features container py-5 text-center">
+        <h2>Built for Modern Servers</h2>
+        <p class="mb-5" style="color:var(--text-muted)">Everything you need to configure and manage player progression seamlessly.</p>
+        
+        <div class="row row-cols-1 row-cols-md-2 g-4 text-start">
+            <div class="col"><article class="card feature-card h-100 p-4">
+                <div class="icon-box mb-3" aria-hidden="true"><i class="fa-solid fa-window-maximize"></i></div>
+                <h3 class="h5">Custom GUI Menus</h3>
+                <p>Design intuitive, animated graphical interfaces for your players to view progress trees and claim ranks effortlessly.</p></article></div>
+            
+            <div class="col"><article class="card feature-card h-100 p-4">
+                <div class="icon-box mb-3" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
+                <h3 class="h5">Advanced Requirements</h3>
+                <p>Validate strict prerequisites like Vault money, XP levels, playtime, mob kills, block breaks, and items.</p></article></div>
+            
+            <div class="col"><article class="card feature-card h-100 p-4">
+                <div class="icon-box mb-3" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="h5">Ecosystem Integrations</h3>
+                <p>Native soft dependencies for LuckPerms group management, PlaceholderAPI hooks, and Vault economy tracking.</p></article></div>
+
+            <div class="col"><article class="card feature-card h-100 p-4">
+                <div class="icon-box mb-3" aria-hidden="true"><i class="fa-solid fa-database"></i></div>
+                <h3 class="h5">Flexible Storage & API</h3>
+                <p>Choose between high-performance local YAML storage or MySQL database persistence, complete with an optional REST API.</p></article></div>
+        </div>
+    </section>
+<section class="band" id="showcase"><div class="container text-center"><h2>See it in game</h2><p class="sub">Menus for players and tools for admins.</p><div class="nav nav-pills justify-content-center gap-2 mb-4" role="tablist"><button class="nav-link active" id="t-ae" data-bs-toggle="pill" data-bs-target="#p-ae" type="button" role="tab" aria-controls="p-ae" aria-selected="true">Admin editor</button><button class="nav-link" id="t-ae2" data-bs-toggle="pill" data-bs-target="#p-ae2" type="button" role="tab" aria-controls="p-ae2" aria-selected="false">Rank details</button><button class="nav-link" id="t-drag" data-bs-toggle="pill" data-bs-target="#p-drag" type="button" role="tab" aria-controls="p-drag" aria-selected="false">Drag and drop</button><button class="nav-link" id="t-playerlist" data-bs-toggle="pill" data-bs-target="#p-playerlist" type="button" role="tab" aria-controls="p-playerlist" aria-selected="false">Players</button><button class="nav-link" id="t-rankup" data-bs-toggle="pill" data-bs-target="#p-rankup" type="button" role="tab" aria-controls="p-rankup" aria-selected="false">Rank up</button><button class="nav-link" id="t-tablist" data-bs-toggle="pill" data-bs-target="#p-tablist" type="button" role="tab" aria-controls="p-tablist" aria-selected="false">Tablist & chat</button></div><div class="tab-content"><div class="tab-pane fade show active" id="p-ae" role="tabpanel" aria-labelledby="t-ae" tabindex="0"><img src="/assets/img/ae.webp" alt="Admin Rank Editor GUI" width="675" height="505" class="img-fluid shot" loading="lazy"></div><div class="tab-pane fade" id="p-ae2" role="tabpanel" aria-labelledby="t-ae2" tabindex="0"><img src="/assets/img/ae2.webp" alt="Rank Detail Editor GUI" width="678" height="524" class="img-fluid shot" loading="lazy"></div><div class="tab-pane fade" id="p-drag" role="tabpanel" aria-labelledby="t-drag" tabindex="0"><img src="/assets/img/drag.webp" alt="Drag-and-Drop Slot Editor" width="909" height="505" class="img-fluid shot" loading="lazy"></div><div class="tab-pane fade" id="p-playerlist" role="tabpanel" aria-labelledby="t-playerlist" tabindex="0"><img src="/assets/img/playerlist.webp" alt="Player List GUI" width="678" height="499" class="img-fluid shot" loading="lazy"></div><div class="tab-pane fade" id="p-rankup" role="tabpanel" aria-labelledby="t-rankup" tabindex="0"><img src="/assets/img/rankup.webp" alt="Rank Up Celebration Banner and Titles" width="1241" height="1016" class="img-fluid shot" loading="lazy"></div><div class="tab-pane fade" id="p-tablist" role="tabpanel" aria-labelledby="t-tablist" tabindex="0"><img src="/assets/img/tablist.webp" alt="Tablist and Chat Formatting" width="461" height="100" class="img-fluid shot" loading="lazy"></div></div></div></section><section class="container py-5 my-4"><h2 class="text-center mb-4">Running in three steps</h2><ol class="steps row g-4"><li class="col-md-4"><div><h3>Drop in the JAR</h3><p>Download the plugin and place it in your server’s <code>plugins/</code> folder.</p></div></li><li class="col-md-4"><div><h3>Start your server</h3><p>RankForge generates its configuration files. Vault, LuckPerms and PlaceholderAPI are optional.</p></div></li><li class="col-md-4"><div><h3>Shape your ranks</h3><p>Edit <code>ranks.yml</code> by hand or build it in the <a href="/editor/">visual editor</a>.</p></div></li></ol><div class="cta"><h2>Give players something to climb</h2><div class="d-flex flex-wrap justify-content-center gap-3"><a class="btn btn-primary btn-lg" href="https://www.spigotmc.org/resources/%E2%9C%A6rankforge-%E2%9A%A1-advanced-custom-gui-rank-system-requirements.134929/" target="_blank" rel="noopener noreferrer">Download RankForge</a><a class="btn btn-secondary btn-lg" href="/wiki/">Read the Wiki</a></div></div></section></main>
+<footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-6"><img src="/assets/img/logo.png" alt="RankForge" width="164" height="22"><p class="mt-3">Custom GUI rank progression for Paper and Spigot servers.</p></div><div class="col-6 col-sm-4 col-lg-2"><h2>Project</h2><ul><li><a href="/">Home</a></li><li><a href="/#showcase">Screenshots</a></li><li><a href="/editor/">Rank editor</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Wiki</h2><ul><li><a href="/wiki/">Getting started</a></li><li><a href="/wiki/commands/">Commands</a></li><li><a href="/wiki/configuration/">Configuration</a></li><li><a href="/wiki/api/">API</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Community</h2><ul><li><a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://github.com/JoshuaOP/RankForge/issues" target="_blank" rel="noopener noreferrer">Issues</a></li><li><a href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats</a></li><li><a href="https://www.spigotmc.org/resources/%E2%9C%A6rankforge-%E2%9A%A1-advanced-custom-gui-rank-system-requirements.134929/" target="_blank" rel="noopener noreferrer">SpigotMC</a></li></ul></div></div><p class="legal">&copy; 2026 RankForge. Developed by JoshuaOP. Licensed under <a href="/LICENSE">MIT</a>. Not affiliated with Mojang or Microsoft.</p></div></footer>
+<button class="btn btn-primary to-top" id="toTop" type="button" aria-label="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<script src="/assets/lib/bootstrap.bundle.min.js" defer></script>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

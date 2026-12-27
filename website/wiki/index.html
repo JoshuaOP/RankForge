@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started · RankForge Wiki</title>
+<meta name="description" content="Complete RankForge documentation.">
+<meta property="og:title" content="Getting Started · RankForge Wiki">
+<meta property="og:description" content="Complete RankForge documentation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/lib/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/lib/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header><nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main"><div class="container">
+<a href="/" class="navbar-brand d-flex align-items-center gap-2"><img width="51" height="32" src="/assets/img/icon.png" alt="" class="nav-icon"><img width="164" height="22" src="/assets/img/logo.png" alt="RankForge" class="nav-logo-img"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navLinks"><ul class="navbar-nav ms-auto gap-lg-3"><li class="nav-item"><a class="nav-link" href="/">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="/wiki/">Wiki</a></li><li class="nav-item"><a class="nav-link" href="/editor/">Editor</a></li><li class="nav-item"><a class="nav-link" href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li class="nav-item"><a class="nav-link" href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li></ul></div>
+</div></nav></header>
+
+    <div class="wiki-shell">
+        <aside class="wiki-sidebar" aria-label="Wiki pages">
+            <h2 class="d-none d-lg-block">Wiki</h2>
+<button class="btn btn-secondary w-100 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#wikiMenu" aria-expanded="false" aria-controls="wikiMenu"><i class="fa-solid fa-list" aria-hidden="true"></i> Wiki pages</button>
+<div class="collapse d-lg-block mt-2 mt-lg-0" id="wikiMenu">
+            <ul>
+                <li><a href="/wiki/" class="active">Getting Started</a></li>
+                <li><a href="/wiki/configuration/">Configuration</a></li>
+                <li><a href="/wiki/commands/">Commands &amp; permissions</a></li>
+                <li><a href="/wiki/requirements/">Requirements &amp; rewards</a></li>
+                <li><a href="/wiki/gui/">GUI &amp; presentation</a></li>
+                <li><a href="/wiki/integrations/">Integrations &amp; systems</a></li>
+                <li><a href="/wiki/api/">APIs &amp; history</a></li>
+                <li><a href="/wiki/guides/">Guides &amp; reference</a></li>
+            </ul><div id="toc"></div></div>
+        </aside>
+        <main class="wiki-main" id="main">
+            <section class="wiki-hero">
+                <h1>Getting Started</h1>
+                <p>Explore the complete guide below for setting up and managing your RankForge server.</p>
+                <label class="wiki-search" for="wikiSearch">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input id="wikiSearch" type="search" placeholder="Search the whole wiki" autocomplete="off" aria-describedby="searchStatus">
+</label>
+<p class="small mt-2 mb-0" id="searchStatus" role="status"></p>
+<div class="wiki-results list-group" id="wikiResults" aria-label="Matches across the wiki" hidden></div>
+            </section>
+            
+            <div class="wiki-prose">
+                <div class="wiki-card" style="text-align: center; margin-bottom: 2rem;">
+                    <h2 id="rankforge" class="mt-0">RankForge</h2>
+                    <p><strong>A modular, production-ready Minecraft rank management plugin.</strong></p>
+                    <p style="margin: 1rem 0;">
+                        <a href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer"><img class="wiki-badge" loading="lazy" height="28" src="https://img.shields.io/badge/Minecraft-1.20+-brightgreen?style=for-the-badge&amp;logo=minecraft" alt="Minecraft"></a> 
+                        <a href="https://adoptium.net/" target="_blank" rel="noopener noreferrer"><img class="wiki-badge" loading="lazy" height="28" src="https://img.shields.io/badge/Java-21%2B-orange?style=for-the-badge&amp;logo=openjdk" alt="Java"></a> 
+                        <a href="https://github.com/JoshuaOP/RankForge/releases" target="_blank" rel="noopener noreferrer"><img class="wiki-badge" loading="lazy" height="28" src="https://img.shields.io/badge/Version-3.8-purple?style=for-the-badge" alt="Version"></a> 
+                        <a href="/LICENSE"><img class="wiki-badge" loading="lazy" height="28" src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"></a> 
+                        <a href="https://github.com/JoshuaOP/RankForge/issues" target="_blank" rel="noopener noreferrer"><img class="wiki-badge" loading="lazy" height="28" src="https://img.shields.io/github/issues/JoshuaOP/RankForge?style=for-the-badge" alt="Issues"></a>
+                    </p>
+                    <p><em>Build the rank system your server deserves — with flexible requirements, powerful rewards, animated GUIs, cosmetics, multi-language support, a REST API, and a full developer API.</em></p>
+                    <p style="font-size: 0.9rem; margin-top: 1rem;">
+                        <a href="/wiki/#installation">🚀 Installation</a> · 
+                        <a href="/wiki/commands/#commands">⌨️ Commands</a> · 
+                        <a href="/wiki/requirements/#rank-requirements">📋 Requirements</a> · 
+                        <a href="/wiki/requirements/#rank-rewards">🎁 Rewards</a> · 
+                        <a href="/wiki/api/#developer-api">🧩 API</a> · 
+                        <a href="/wiki/guides/#support">💬 Support</a>
+                    </p>
+                </div>
+
+                <hr>
+
+                <section class="wiki-section">
+                    <h2 id="table-of-contents">Table of Contents</h2>
+                    <div class="wiki-grid">
+                        <div class="wiki-card">
+                            <h3 id="core-navigation-1">Core Navigation</h3>
+                            <ul>
+                                <li><a href="/wiki/#introduction">✨ Introduction</a></li>
+                                <li><a href="/wiki/#features-at-a-glance">🎯 Features at a Glance</a></li>
+                                <li><a href="/wiki/#requirements-1">⚙️ Requirements</a></li>
+                                <li><a href="/wiki/#dependencies">📦 Dependencies</a></li>
+                                <li><a href="/wiki/#installation">🚀 Installation</a></li>
+                                <li><a href="/wiki/#folder-structure">🗂️ Folder Structure</a></li>
+                                <li><a href="/wiki/#first-startup">🔧 First Startup</a></li>
+                            </ul>
+                        </div>
+                        <div class="wiki-card">
+                            <h3 id="configs-amp-features-2">Configs &amp; Features</h3>
+                            <ul>
+                                <li><a href="/wiki/configuration/#configuration-files">📄 Configuration Files</a></li>
+                                <li><a href="/wiki/commands/#commands">⌨️ Commands &amp; Permissions</a></li>
+                                <li><a href="/wiki/requirements/#rank-requirements">📋 Requirements &amp; Rewards</a></li>
+                                <li><a href="/wiki/gui/#gui-system">🖥️ GUI &amp; Presentation</a></li>
+                                <li><a href="/wiki/integrations/#vault-economy-integration">💳 Integrations &amp; Systems</a></li>
+                                <li><a href="/wiki/api/#rest-api-1">🌐 APIs &amp; History</a></li>
+                                <li><a href="/wiki/guides/#frequently-asked-questions-1">❓ FAQ &amp; Troubleshooting</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr>
+                </section>
+
+                <section class="wiki-section">
+                    <h2 id="introduction">Introduction</h2>
+                    <p><strong>RankForge</strong> is a comprehensive, enterprise-grade rank plugin for <strong>Paper</strong> and <strong>Spigot</strong> servers. It replaces brittle, script-based rankup setups with a clean YAML-driven system that is beginner-friendly yet exposes a full Java API for developers.</p>
+                    <p>RankForge handles the entire lifecycle of rank progression:</p>
+                    <ul>
+                        <li>Checking a player's requirements (money, XP, playtime, mob kills, block breaks, items, quests, worlds, custom logic)</li>
+                        <li>Executing rewards when a player ranks up (commands, permissions, cosmetic effects)</li>
+                        <li>Displaying progress through animated GUIs, PlaceholderAPI placeholders, and boss bars</li>
+                        <li>Persisting data safely to YAML or MySQL with automatic cache management</li>
+                        <li>Protecting against exploits with a built-in anti-abuse system</li>
+                        <li>Serving rank data over an optional embedded REST API</li>
+                    </ul>
+                    <hr>
+                </section>
+
+                <section class="wiki-section">
+                    <h2 id="features-at-a-glance">Features at a Glance</h2>
+                    <details class="wiki-details">
+                        <summary><strong>Click to expand core feature list</strong></summary>
+                        <h3 id="core">Core</h3>
+                        <ul>
+                            <li>🏅 Unlimited ranks defined in a single <code>ranks.yml</code></li>
+                            <li>🔗 Linked-list rank chain: each rank points to the next via <code>next-rank</code></li>
+                            <li>🛡 Slot-based GUI positioning — each rank occupies a configurable inventory slot</li>
+                            <li>💾 Hot-reload without server restart (<code>/rank reload</code>)</li>
+                            <li>🔧 In-game rank creation, editing, and deletion via chat prompts and GUI</li>
+                        </ul>
+                        <h3 id="requirements">Requirements</h3>
+                        <ul>
+                            <li>💰 <strong>Money</strong> — Vault economy balance</li>
+                            <li>⭐ <strong>XP Level</strong> — Vanilla Minecraft experience level</li>
+                            <li>⏱ <strong>Playtime</strong> — Tracked via real wall-clock time (independent of server TPS)</li>
+                            <li>⚔️ <strong>Mob Kills</strong> — Tracked via vanilla <code>MOB_KILLS</code> statistic</li>
+                            <li>🪨 <strong>Block Breaks</strong> — Exact per-player counter via a dedicated event listener</li>
+                        </ul>
+                    </details>
+                    <hr>
+                </section>
+
+                <section class="wiki-section">
+                    <h2 id="tablist-formatting">Tablist &amp; Chat Formatting</h2>
+                    <p>RankForge natively manages and applies custom rank prefix formats across player lists and chat conversations seamlessly.</p>
+                    <div class="wiki-card" style="text-align: center; padding: 1.5rem; margin-top: 1rem;">
+                        <img width="461" height="100" src="/assets/img/tablist.webp" alt="Tablist and Chat Formatting" class="wiki-shot" loading="lazy" decoding="async">
+                        <p style="color: var(--text-muted, #949ba4); font-size: 0.9rem; margin-top: 1rem;">Example showing rank prefix formatting inside the server tablist.</p>
+                    </div>
+                    <hr>
+                </section>
+
+                <section class="wiki-section">
+                    <h2 id="rank-up-celebrations">Immersive Rank-Up Celebrations</h2>
+                    <p>Reward successful advancements with gorgeous custom titles, bossbar announcements, and broadcast messages.</p>
+                    <div class="wiki-card" style="text-align: center; padding: 1.5rem; margin-top: 1rem;">
+                        <img width="1241" height="1016" src="/assets/img/rankup.webp" alt="Rank Up Celebration Banner and Titles" class="wiki-shot" loading="lazy" decoding="async">
+                        <p style="color: var(--text-muted, #949ba4); font-size: 0.9rem; margin-top: 1rem;">In-game preview showcasing boss bar and title announcements when a player ranks up.</p>
+                    </div>
+                    <hr>
+                </section>
+
+                <section class="wiki-section">
+                    <h2 id="requirements-1">Requirements</h2>
+                    <div class="wiki-table-wrap">
+                        <table class="table table-hover wiki-table">
+                            <thead>
+                                <tr><th>Requirement</th><th>Minimum</th><th>Recommended</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Server Software</strong></td><td>Spigot 1.17</td><td>Paper 1.21+</td></tr>
+                                <tr><td><strong>Java Version</strong></td><td>Java 21</td><td>Java 21</td></tr>
+                                <tr><td><strong>Minecraft Version</strong></td><td>1.17.x</td><td>1.21.4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="wiki-callout">
+                        <p>RankForge is compiled targeting <strong>Java 21</strong> and <strong>Spigot API 1.21.4</strong>. Paper is strongly recommended over Spigot for best compatibility with async features and GUI handling.</p>
+                    </div>
+                    <div class="wiki-callout warning">
+                        <p>Do <strong>not</strong> use the <code>/reload</code> command. Always use <code>/rank reload</code> instead to prevent database corruption.</p>
+                    </div>
+                    <hr>
+                </section>
+
+                <section class="wiki-section"><h2 id="dependencies">Dependencies</h2>
+<h3 id="required-3">Required</h3>
+<p>None. RankForge works out of the box with zero required dependencies.</p>
+<h3 id="optional-soft-dependencies-4">Optional (Soft Dependencies)</h3>
+<div class="wiki-table-wrap"><table class="table table-hover wiki-table">
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Version</th>
+<th>What it enables</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Vault</strong></td>
+<td>1.7.1+</td>
+<td>Money requirements, money balance tracking</td>
+</tr>
+<tr>
+<td><strong>LuckPerms</strong></td>
+<td>5.4+</td>
+<td>Automatic permission group management on rankup</td>
+</tr>
+<tr>
+<td><strong>PlaceholderAPI</strong></td>
+<td>2.11.6+</td>
+<td><code>%rankforge_*%</code> placeholders in other plugins</td>
+</tr>
+<tr>
+<td><strong>Floodgate / Geyser</strong></td>
+<td>Any</td>
+<td>Bedrock crossplay player name handling</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Tip:</strong>
+Install only the soft dependencies that match features you plan to use. A server with no economy plugin can still use XP, playtime, mob kills, and block-break requirements without Vault.</p>
+</blockquote>
+
+<hr></section>
+<section class="wiki-section">
+                    <h2 id="installation">Installation</h2>
+                    <ol>
+                        <li><strong>Download</strong> <code>RankForge-3.8.jar</code> from the <a href="https://www.spigotmc.org/" target="_blank" rel="noopener noreferrer">Spigot page</a>.</li>
+                        <li><strong>Drop the JAR</strong> into your <code>plugins/</code> directory:</li>
+                    </ol>
+                    <pre class="wiki-code"><code>server/
+└── plugins/
+    └── RankForge-3.8.jar</code></pre>
+                    <ol start="3">
+                        <li><strong>(Optional)</strong> Install Vault, LuckPerms, and/or PlaceholderAPI for extra features.</li>
+                        <li><strong>Start your server.</strong> RankForge auto-generates all configuration files.</li>
+                    </ol>
+                    <hr>
+                </section>
+<section class="wiki-section"><h2 id="folder-structure">Folder Structure</h2>
+<pre class="wiki-code"><code>plugins/
+└── RankForge/
+    ├── config.yml          # Main settings (storage, cosmetics, performance, REST API…)
+    ├── gui.yml             # All GUI layout, appearance, and interaction settings
+    ├── ranks.yml           # All rank definitions (requirements, rewards, GUI layout)
+    └── lang/               # Language files
+        ├── en.yml          # English (default)
+        ├── es.yml          # Spanish
+        ├── fil.yml         # Filipino
+        └── id.yml          # Indonesian
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong>
+Player data is stored in a MySQL database (if configured) or in-memory with a YAML fallback file. There is no separate <code>playerdata.yml</code> to manage manually — the plugin handles all persistence automatically.</p>
+</blockquote>
+
+<hr></section>
+<section class="wiki-section"><h2 id="first-startup">First Startup</h2>
+<p>On first launch, RankForge:</p>
+<ol>
+<li>Saves default <code>config.yml</code>, <code>ranks.yml</code>, and all four bundled language files</li>
+<li>Detects installed soft dependencies and prints a summary:<pre class="wiki-code"><code>[RankForge] [SoftDep] Vault=✓  LuckPerms=✓  PlaceholderAPI=✓  Floodgate=✗
+[RankForge] [Lang] Dynamically indexed 4 language profiles: [en, es, fil, id]
+[RankForge] RankForge v3.7 successfully loaded! (5 ranks compiled)
+</code></pre>
+</li>
+<li>Connects to MySQL (if configured) or initializes the YAML storage fallback</li>
+<li>Starts the TPS monitor and performance evaluator</li>
+<li>Starts the REST API server (if enabled in <code>config.yml</code>)</li>
+<li>Registers all PlaceholderAPI placeholders (if PAPI is present)</li>
+</ol>
+
+<hr></section>
+
+            </div>
+
+            <footer class="wiki-footer">
+                <div class="footer-content">
+                    <span>RankForge documentation · official guide</span>
+                    <div class="social-links">
+                        <a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer" aria-label="RankForge on GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+<footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-6"><img src="/assets/img/logo.png" alt="RankForge" width="164" height="22"><p class="mt-3">Custom GUI rank progression for Paper and Spigot servers.</p></div><div class="col-6 col-sm-4 col-lg-2"><h2>Project</h2><ul><li><a href="/">Home</a></li><li><a href="/#showcase">Screenshots</a></li><li><a href="/editor/">Rank editor</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Wiki</h2><ul><li><a href="/wiki/">Getting started</a></li><li><a href="/wiki/commands/">Commands</a></li><li><a href="/wiki/configuration/">Configuration</a></li><li><a href="/wiki/api/">API</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Community</h2><ul><li><a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://github.com/JoshuaOP/RankForge/issues" target="_blank" rel="noopener noreferrer">Issues</a></li><li><a href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats</a></li><li><a href="https://www.spigotmc.org/resources/%E2%9C%A6rankforge-%E2%9A%A1-advanced-custom-gui-rank-system-requirements.134929/" target="_blank" rel="noopener noreferrer">SpigotMC</a></li></ul></div></div><p class="legal">&copy; 2026 RankForge. Developed by JoshuaOP. Licensed under <a href="/LICENSE">MIT</a>. Not affiliated with Mojang or Microsoft.</p></div></footer>
+<button class="btn btn-primary to-top" id="toTop" type="button" aria-label="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<script src="/assets/lib/bootstrap.bundle.min.js" defer></script>
+<script src="/js/main.js" defer></script>
+<script src="/wiki/search-index.js" defer></script>
+<script src="/wiki/wiki.js" defer></script>
+</body>
+</html>

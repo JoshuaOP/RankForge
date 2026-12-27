@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands &amp; permissions · RankForge Wiki</title>
+<meta name="description" content="Complete RankForge documentation for commands and permissions.">
+<meta property="og:title" content="Commands &amp; permissions · RankForge Wiki">
+<meta property="og:description" content="Complete RankForge documentation for commands and permissions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/lib/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/lib/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header><nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main"><div class="container">
+<a href="/" class="navbar-brand d-flex align-items-center gap-2"><img width="51" height="32" src="/assets/img/icon.png" alt="" class="nav-icon"><img width="164" height="22" src="/assets/img/logo.png" alt="RankForge" class="nav-logo-img"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navLinks"><ul class="navbar-nav ms-auto gap-lg-3"><li class="nav-item"><a class="nav-link" href="/">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="/wiki/">Wiki</a></li><li class="nav-item"><a class="nav-link" href="/editor/">Editor</a></li><li class="nav-item"><a class="nav-link" href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li class="nav-item"><a class="nav-link" href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li></ul></div>
+</div></nav></header>
+
+    <div class="wiki-shell">
+        <aside class="wiki-sidebar" aria-label="Wiki pages">
+            <h2 class="d-none d-lg-block">Wiki</h2>
+<button class="btn btn-secondary w-100 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#wikiMenu" aria-expanded="false" aria-controls="wikiMenu"><i class="fa-solid fa-list" aria-hidden="true"></i> Wiki pages</button>
+<div class="collapse d-lg-block mt-2 mt-lg-0" id="wikiMenu">
+            <ul><li><a href="/wiki/">Getting Started</a></li><li><a href="/wiki/configuration/">Configuration</a></li><li><a href="/wiki/commands/" class="active">Commands &amp; permissions</a></li><li><a href="/wiki/requirements/">Requirements &amp; rewards</a></li><li><a href="/wiki/gui/">GUI &amp; presentation</a></li><li><a href="/wiki/integrations/">Integrations &amp; systems</a></li><li><a href="/wiki/api/">APIs &amp; history</a></li><li><a href="/wiki/guides/">Guides &amp; reference</a></li></ul><div id="toc"></div></div>
+        </aside>
+        <main class="wiki-main" id="main">
+            <section class="wiki-hero">
+                <span class="badge">Official Guide</span>
+                <h1>Commands &amp; permissions</h1>
+                <p>Explore the complete commands and permissions documentation below for RankForge.</p>
+                <label class="wiki-search" for="wikiSearch">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input id="wikiSearch" type="search" placeholder="Search the whole wiki" autocomplete="off" aria-describedby="searchStatus">
+</label>
+<p class="small mt-2 mb-0" id="searchStatus" role="status"></p>
+<div class="wiki-results list-group" id="wikiResults" aria-label="Matches across the wiki" hidden></div>
+            </section>
+            <div class="wiki-prose"><section class="wiki-section"><h2 id="commands">Commands</h2>
+<p>All commands use the <code>/rank</code> base (aliased as <code>/ranks</code>).</p>
+<h3 id="player-commands">Player Commands</h3>
+<div class="wiki-table-wrap"><table class="table table-hover wiki-table"><thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead><tbody><tr><td><code>/rank</code></td><td><code>rankforge.rank.use</code></td><td>Open the animated rank tree GUI</td></tr><tr><td><code>/rank up</code></td><td><code>rankforge.rank.up</code></td><td>Attempt to rank up to the next rank</td></tr><tr><td><code>/rank progress</code></td><td><code>rankforge.rank.progress</code></td><td>Show a progress bar and requirement breakdown</td></tr><tr><td><code>/rank next</code></td><td><code>rankforge.rank.next</code></td><td>Show your next rank's display name</td></tr><tr><td><code>/rank current</code></td><td><code>rankforge.rank.current</code></td><td>Show your current rank</td></tr><tr><td><code>/rank requirements</code></td><td><code>rankforge.rank.requirements</code></td><td>List unmet requirements for the next rank</td></tr><tr><td><code>/rank history</code></td><td><code>rankforge.rank.history</code></td><td>View your last 10 rank changes</td></tr><tr><td><code>/rank xp</code></td><td><code>rankforge.rank.use</code></td><td>View your vanilla XP level and progress</td></tr><tr><td><code>/rank lang set &lt;code&gt;</code></td><td><code>rankforge.rank.lang</code></td><td>Set your preferred language</td></tr><tr><td><code>/rank lang list</code></td><td><code>rankforge.rank.lang</code></td><td>List all available languages</td></tr><tr><td><code>/rank lang reset</code></td><td><code>rankforge.rank.lang</code></td><td>Reset to the server default language</td></tr><tr><td><code>/rank version</code></td><td><code>rankforge.rank.system.version</code></td><td>Show plugin and system information</td></tr><tr><td><code>/rank help</code></td><td><em>(none)</em></td><td>Show the help screen</td></tr></tbody></table></div>
+<h3 id="admin-commands">Admin Commands</h3>
+<div class="wiki-table-wrap"><table class="table table-hover wiki-table"><thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead><tbody><tr><td><code>/rank editor</code></td><td><code>rankforge.rank.editor</code></td><td>Open the admin rank editor GUI</td></tr><tr><td><code>/rank editor &lt;rankId&gt;</code></td><td><code>rankforge.rank.editor</code></td><td>Open the editor for a specific rank</td></tr><tr><td><code>/rank editor drag</code></td><td><code>rankforge.rank.editor.drag</code></td><td>Open the drag-and-drop slot editor</td></tr><tr><td><code>/rank editor reload</code></td><td><code>rankforge.rank.editor</code></td><td>Hot-reload <code>ranks.yml</code> from the editor</td></tr><tr><td><code>/rank create</code></td><td><code>rankforge.rank.create</code></td><td>Create a new rank via chat prompts</td></tr><tr><td><code>/rank create &lt;id&gt;</code></td><td><code>rankforge.rank.create</code></td><td>Create a new rank with a specific ID</td></tr><tr><td><code>/rank delete &lt;id&gt;</code></td><td><code>rankforge.rank.delete</code></td><td>Delete a rank (prompts for confirmation)</td></tr><tr><td><code>/rank remove &lt;id&gt;</code></td><td><code>rankforge.rank.delete</code></td><td>Alias for <code>/rank delete</code></td></tr><tr><td><code>/rank set &lt;player&gt; &lt;rank&gt;</code></td><td><code>rankforge.rank.set</code></td><td>Set a player's rank (online or offline)</td></tr><tr><td><code>/rank force &lt;player&gt; &lt;rank&gt;</code></td><td><code>rankforge.rank.force</code></td><td>Force-set a rank bypassing all checks</td></tr><tr><td><code>/rank bypassreq &lt;player&gt; &lt;requirement&gt;</code></td><td><code>rankforge.rank.bypassreq</code></td><td>Mark a single requirement (e.g. <code>money</code>, <code>playtime</code>) as satisfied for a player, without force-setting their rank</td></tr><tr><td><code>/rank reset &lt;player&gt;</code></td><td><code>rankforge.rank.reset</code></td><td>Reset a player's rank to the default</td></tr><tr><td><code>/rank xp set &lt;player&gt; &lt;amount&gt;</code></td><td><code>rankforge.rank.xp.admin</code></td><td>Set a player's tracked experience</td></tr><tr><td><code>/rank xp add &lt;player&gt; &lt;amount&gt;</code></td><td><code>rankforge.rank.xp.admin</code></td><td>Add to a player's tracked experience</td></tr><tr><td><code>/rank playerlist</code></td><td><code>rankforge.rank.playerlist</code></td><td>Open the player data GUI (browse all players)</td></tr><tr><td><code>/rank reload</code></td><td><code>rankforge.rank.reload</code></td><td>Full plugin reload (config + ranks + lang)</td></tr><tr><td><code>/rank stats</code></td><td><code>rankforge.rank.stats</code></td><td>Show system statistics in console</td></tr><tr><td><code>/rank security</code></td><td><code>rankforge.rank.security</code></td><td>Show anti-abuse system status</td></tr><tr><td><code>/rank debug</code></td><td><code>rankforge.rank.debug</code></td><td>Show your personal rank debug information</td></tr><tr><td><code>/rank sound &lt;name&gt;</code></td><td><code>rankforge.rank.sound</code></td><td>Test a sound effect by name</td></tr></tbody></table></div>
+<h3 id="command-examples">Command Examples</h3>
+<pre class="wiki-code"><code class="language-bash"># Player ranks up
+/rank up
+
+# Admin views Steve's rank info
+/rank debug     # (run as Steve, or use /rank set to inspect)
+
+# Admin sets Steve's rank
+/rank set Steve Veteran
+
+# Admin force-sets rank without checking requirements
+/rank force Steve Elite
+
+# Admin waives a single requirement for Steve (e.g. he's grinding playtime elsewhere)
+/rank bypassreq Steve playtime
+
+# Admin resets Steve to the default rank
+/rank reset Steve
+
+# Admin gives Steve 500 tracked XP
+/rank xp add Steve 500
+
+# Admin creates a new rank
+/rank create
+/rank create Builder
+
+# Admin deletes a rank
+/rank delete Builder
+
+# Reload config and ranks after editing files
+/rank reload</code></pre>
+<div class="wiki-callout tip"><p><code>/rank set</code> and <code>/rank reset</code> support <strong>offline players</strong> — the change is stored in the database and applied the next time that player joins.</p></div>
+<div class="wiki-callout tip"><p><code>/rank bypassreq</code> records the waived requirement directly on the player's stored data, so it survives <code>/rank reload</code>, server restarts, and reconnects. It clears automatically the moment the player successfully ranks up, or if an admin resets their data from the <a href="/wiki/gui/#gui-system">Player Data Editor GUI</a>.</p></div>
+<hr></section>
+<section class="wiki-section"><h2 id="permissions">Permissions</h2>
+<h3 id="player-permissions">Player Permissions</h3>
+<div class="wiki-table-wrap"><table class="table table-hover wiki-table"><thead><tr><th>Permission</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>rankforge.use.*</code></td><td><code>true</code></td><td>Grants all player permissions (wildcard)</td></tr><tr><td><code>rankforge.use</code></td><td><code>true</code></td><td>Open the rank GUI (<code>/rank</code>)</td></tr><tr><td><code>rankforge.use.up</code></td><td><code>true</code></td><td>Rank up (<code>/rank up</code>)</td></tr><tr><td><code>rankforge.use.current</code></td><td><code>true</code></td><td>View current rank (<code>/rank current</code>)</td></tr><tr><td><code>rankforge.use.next</code></td><td><code>true</code></td><td>View next rank info (<code>/rank next</code>)</td></tr><tr><td><code>rankforge.use.progress</code></td><td><code>true</code></td><td>View rank progress bar (<code>/rank progress</code>)</td></tr><tr><td><code>rankforge.use.requirements</code></td><td><code>true</code></td><td>View rank requirements (<code>/rank requirements</code>)</td></tr><tr><td><code>rankforge.use.history</code></td><td><code>true</code></td><td>View rank history (<code>/rank history</code>)</td></tr><tr><td><code>rankforge.use.help</code></td><td><code>true</code></td><td>View command help (<code>/rank help</code>)</td></tr><tr><td><code>rankforge.use.lang</code></td><td><code>true</code></td><td>Change language (<code>/rank lang</code>)</td></tr><tr><td><code>rankforge.use.version</code></td><td><code>true</code></td><td>View plugin info (<code>/rank version</code>)</td></tr><tr><td><code>rankforge.use.xp</code></td><td><code>true</code></td><td>View personal XP info (<code>/rank xp</code>)</td></tr></tbody></table></div>
+<h3 id="administrator-permissions">Administrator Permissions</h3>
+<div class="wiki-table-wrap"><table class="table table-hover wiki-table"><thead><tr><th>Permission</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>rankforge.admin.*</code></td><td><code>op</code></td><td>Grants all administrator permissions (wildcard)</td></tr><tr><td><code>rankforge.admin.reload</code></td><td><code>op</code></td><td>Full plugin reload (<code>/rank reload</code>)</td></tr><tr><td><code>rankforge.admin.editor</code></td><td><code>op</code></td><td>Open the admin rank editor (<code>/rank editor</code>)</td></tr><tr><td><code>rankforge.admin.playerlist</code></td><td><code>op</code></td><td>View and edit all player data (<code>/rank playerlist</code>)</td></tr><tr><td><code>rankforge.admin.create</code></td><td><code>op</code></td><td>Create a new rank (<code>/rank create</code>)</td></tr><tr><td><code>rankforge.admin.delete</code></td><td><code>op</code></td><td>Delete a rank (<code>/rank delete</code>)</td></tr><tr><td><code>rankforge.admin.set</code></td><td><code>op</code></td><td>Set a player's rank (<code>/rank set</code>)</td></tr><tr><td><code>rankforge.admin.force</code></td><td><code>op</code></td><td>Force-set a rank bypassing requirements (<code>/rank force</code>)</td></tr><tr><td><code>rankforge.admin.reset</code></td><td><code>op</code></td><td>Reset a player's rank (<code>/rank reset</code>)</td></tr><tr><td><code>rankforge.admin.bypassreq</code></td><td><code>op</code></td><td>Instantly complete a requirement for a player (<code>/rank bypassreq</code>)</td></tr><tr><td><code>rankforge.admin.stats</code></td><td><code>op</code></td><td>View system statistics (<code>/rank stats</code>)</td></tr><tr><td><code>rankforge.admin.debug</code></td><td><code>op</code></td><td>View rank debug info (<code>/rank debug</code>)</td></tr><tr><td><code>rankforge.admin.security</code></td><td><code>op</code></td><td>View anti-bypass status (<code>/rank security</code>)</td></tr><tr><td><code>rankforge.admin.sound</code></td><td><code>op</code></td><td>Manage sound settings (<code>/rank sound</code>)</td></tr><tr><td><code>rankforge.admin.xp</code></td><td><code>op</code></td><td>Set or add XP for other players (<code>/rank xp set/add</code>)</td></tr></tbody></table></div>
+<h3 id="wildcard-permissions">Wildcard Permissions</h3>
+<div class="wiki-table-wrap"><table class="table table-hover wiki-table"><thead><tr><th>Permission</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>rankforge.*</code></td><td><code>op</code></td><td>Grants all RankForge permissions</td></tr><tr><td><code>rankforge.use.*</code></td><td><code>true</code></td><td>Grants all player command permissions</td></tr><tr><td><code>rankforge.admin.*</code></td><td><code>op</code></td><td>Grants all administrator command permissions</td></tr></tbody></table></div>
+<h3 id="quest-integration-permission">Quest Integration Permission</h3>
+<p>Quest requirements are gated behind a special permission pattern:</p>
+<pre class="wiki-code"><code>rankforge.quest.completed.&lt;questId&gt;</code></pre>
+<p>When a player completes a quest, your quest plugin should grant this permission. RankForge checks it automatically when evaluating the <code>required-quests</code> field.</p>
+<pre class="wiki-code"><code class="language-bash"># Grant a completed quest via LuckPerms
+/lp user Steve permission set rankforge.quest.completed.first_quest true</code></pre>
+<hr></section>
+<section class="wiki-section"><h2 id="managing-ranks">Managing Ranks</h2>
+<h3 id="creating-a-rank">Creating a Rank</h3>
+<p><strong>Method 1 — In-game editor (recommended):</strong></p>
+<pre class="wiki-code"><code>/rank create</code></pre>
+<p>RankForge will prompt you via chat to type the rank ID. You can also provide the ID directly:</p>
+<pre class="wiki-code"><code>/rank create Builder</code></pre>
+<p>The new rank is opened immediately in the <code>RankDetailEditorGUI</code> for further configuration.</p>
+<p><strong>Method 2 — Edit <code>ranks.yml</code> directly:</strong></p>
+<p>Add a new entry to <code>ranks.yml</code>, then run <code>/rank reload</code>.</p>
+<div class="wiki-callout note"><p>Rank IDs must use only letters, numbers, and underscores. The following IDs are reserved and cannot be used: <code>null</code>, <code>none</code>, <code>default</code>, <code>cancel</code>, <code>all</code>, <code>reset</code>, <code>admin</code>.</p></div>
+<h3 id="editing-a-rank">Editing a Rank</h3>
+<p>Open the admin GUI:</p>
+<pre class="wiki-code"><code>/rank editor
+/rank editor Veteran    ← edit a specific rank directly</code></pre>
+<p>Or edit <code>ranks.yml</code> and run <code>/rank reload</code>.</p>
+<h3 id="deleting-a-rank">Deleting a Rank</h3>
+<pre class="wiki-code"><code>/rank delete Veteran</code></pre>
+<p>RankForge will ask you to confirm by typing <code>yes</code>. This action is irreversible — players whose current rank is deleted will be automatically repaired to the default rank on their next join.</p>
+<h3 id="waiving-a-single-requirement">Waiving a Single Requirement</h3>
+<p>Sometimes a player has earned a requirement through means RankForge can't see directly — a giveaway, a support ticket, or a manual balance adjustment on another system. Rather than force-setting their whole rank, use:</p>
+<pre class="wiki-code"><code>/rank bypassreq Steve money</code></pre>
+<p>This marks just the <code>money</code> requirement as satisfied for Steve on his current rank; every other requirement is still checked normally. The bypass is saved to Steve's player data record, so it persists across reloads and reconnects, and is automatically cleared the moment he actually ranks up (or if his data is reset from the Player Data Editor GUI).</p>
+<h3 id="reordering-ranks-in-the-gui">Reordering Ranks in the GUI</h3>
+<pre class="wiki-code"><code>/rank editor drag</code></pre>
+<p>Opens the drag-and-drop slot editor. Click and drag rank icons to change their GUI slot positions. Changes are saved automatically with a debounced write (no save spam).</p>
+<hr></section></div>
+            <footer class="wiki-footer">
+                <div class="footer-content">
+                    <span>RankForge documentation · official guide</span>
+                    <div class="social-links">
+                        <a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer" aria-label="RankForge on GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+<footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-6"><img src="/assets/img/logo.png" alt="RankForge" width="164" height="22"><p class="mt-3">Custom GUI rank progression for Paper and Spigot servers.</p></div><div class="col-6 col-sm-4 col-lg-2"><h2>Project</h2><ul><li><a href="/">Home</a></li><li><a href="/#showcase">Screenshots</a></li><li><a href="/editor/">Rank editor</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Wiki</h2><ul><li><a href="/wiki/">Getting started</a></li><li><a href="/wiki/commands/">Commands</a></li><li><a href="/wiki/configuration/">Configuration</a></li><li><a href="/wiki/api/">API</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Community</h2><ul><li><a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://github.com/JoshuaOP/RankForge/issues" target="_blank" rel="noopener noreferrer">Issues</a></li><li><a href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats</a></li><li><a href="https://www.spigotmc.org/resources/%E2%9C%A6rankforge-%E2%9A%A1-advanced-custom-gui-rank-system-requirements.134929/" target="_blank" rel="noopener noreferrer">SpigotMC</a></li></ul></div></div><p class="legal">&copy; 2026 RankForge. Developed by JoshuaOP. Licensed under <a href="/LICENSE">MIT</a>. Not affiliated with Mojang or Microsoft.</p></div></footer>
+<button class="btn btn-primary to-top" id="toTop" type="button" aria-label="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<script src="/assets/lib/bootstrap.bundle.min.js" defer></script>
+<script src="/js/main.js" defer></script>
+<script src="/wiki/search-index.js" defer></script>
+<script src="/wiki/wiki.js" defer></script>
+</body>
+</html>

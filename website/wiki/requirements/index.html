@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirements &amp; rewards · RankForge Wiki</title>
+<meta name="description" content="Complete RankForge documentation for requirements and rewards.">
+<meta property="og:title" content="Requirements &amp; rewards · RankForge Wiki">
+<meta property="og:description" content="Complete RankForge documentation for requirements and rewards.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1014">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="stylesheet" href="/assets/lib/bootstrap.min.css">
+<link rel="stylesheet" href="/assets/lib/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header><nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Main"><div class="container">
+<a href="/" class="navbar-brand d-flex align-items-center gap-2"><img width="51" height="32" src="/assets/img/icon.png" alt="" class="nav-icon"><img width="164" height="22" src="/assets/img/logo.png" alt="RankForge" class="nav-logo-img"></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navLinks"><ul class="navbar-nav ms-auto gap-lg-3"><li class="nav-item"><a class="nav-link" href="/">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="/wiki/">Wiki</a></li><li class="nav-item"><a class="nav-link" href="/editor/">Editor</a></li><li class="nav-item"><a class="nav-link" href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li><li class="nav-item"><a class="nav-link" href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li></ul></div>
+</div></nav></header>
+
+    <div class="wiki-shell">
+        <aside class="wiki-sidebar" aria-label="Wiki pages">
+            <h2 class="d-none d-lg-block">Wiki</h2>
+<button class="btn btn-secondary w-100 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#wikiMenu" aria-expanded="false" aria-controls="wikiMenu"><i class="fa-solid fa-list" aria-hidden="true"></i> Wiki pages</button>
+<div class="collapse d-lg-block mt-2 mt-lg-0" id="wikiMenu">
+            <ul><li><a href="/wiki/">Getting Started</a></li><li><a href="/wiki/configuration/">Configuration</a></li><li><a href="/wiki/commands/">Commands &amp; permissions</a></li><li><a href="/wiki/requirements/" class="active">Requirements &amp; rewards</a></li><li><a href="/wiki/gui/">GUI &amp; presentation</a></li><li><a href="/wiki/integrations/">Integrations &amp; systems</a></li><li><a href="/wiki/api/">APIs &amp; history</a></li><li><a href="/wiki/guides/">Guides &amp; reference</a></li></ul><div id="toc"></div></div>
+        </aside>
+        <main class="wiki-main" id="main">
+            <section class="wiki-hero">
+                <span class="badge">Official Guide</span>
+                <h1>Requirements &amp; rewards</h1>
+                <p>Explore the complete requirements and rewards documentation below for RankForge.</p>
+                <label class="wiki-search" for="wikiSearch">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input id="wikiSearch" type="search" placeholder="Search the whole wiki" autocomplete="off" aria-describedby="searchStatus">
+</label>
+<p class="small mt-2 mb-0" id="searchStatus" role="status"></p>
+<div class="wiki-results list-group" id="wikiResults" aria-label="Matches across the wiki" hidden></div>
+            </section>
+            <div class="wiki-prose"><section class="wiki-section"><h2 id="rank-requirements">Rank Requirements</h2>
+<p>Requirements are defined directly on each rank in <code>ranks.yml</code>. A player must satisfy <strong>all</strong> requirements simultaneously to rank up. If a specific player has a special circumstance, admins can waive a single requirement for them with <code>/rank bypassreq &lt;player&gt; &lt;requirement&gt;</code> (see <a href="/wiki/commands/#managing-ranks">Managing Ranks</a>) rather than editing <code>ranks.yml</code> or force-setting their rank.</p>
+<h3 id="money">Money</h3>
+<p>Requires a Vault economy balance. The balance is checked at rankup time; <strong>money is not automatically deducted</strong> — use a <code>commands</code> entry to call your economy plugin's withdrawal command if needed.</p>
+<pre class="wiki-code"><code class="language-yaml">required-money: 10000</code></pre>
+<div class="wiki-callout tip"><p>To deduct money on rankup, add a command reward: <code>"eco take %player% 10000"</code> (EssentialsX) or <code>"vault take %player% 10000"</code>.</p></div>
+<hr>
+<h3 id="xp-level">XP Level</h3>
+<p>Requires the player to hold at least this many vanilla Minecraft XP levels.</p>
+<pre class="wiki-code"><code class="language-yaml">required-xp-level: 30</code></pre>
+<p>XP levels are checked but <strong>not consumed</strong> by RankForge. To consume levels, add a command like <code>"xp set %player% 0l"</code>.</p>
+<hr>
+<h3 id="permission">Permission</h3>
+<p>Requires the player to hold a specific Bukkit permission node.</p>
+<pre class="wiki-code"><code class="language-yaml">required-permission: "server.vip"</code></pre>
+<p>Only one permission can be specified per rank using this built-in field. For multiple permission checks, use <code>required-quests</code> (each quest maps to one permission) or the Custom Requirements API.</p>
+<hr>
+<h3 id="playtime">Playtime</h3>
+<p>RankForge's <code>PlaytimeTracker</code> records the exact time a player joins and calculates their playtime using real-world elapsed time through <code>System.currentTimeMillis()</code>. It does not depend on Minecraft ticks, TPS, or in-game time.</p>
+<p>The calculated playtime is converted into the human-readable format used by the Playtime Requirement system in <code>ranks.yml</code>.</p>
+<h3 id="playtime-format">Playtime Format</h3>
+<p>RankForge supports the following time units:</p>
+<ul><li><code>s</code> = Seconds</li><li><code>m</code> = Minutes</li><li><code>hr</code> = Hours</li><li><code>d</code> = Days</li></ul>
+<hr>
+<h3 id="mob-kills">Mob Kills</h3>
+<p>Requires a minimum total mob kill count, read from the vanilla <code>MOB_KILLS</code> statistic.</p>
+<pre class="wiki-code"><code class="language-yaml">required-mob-kills: 500</code></pre>
+<hr>
+<h3 id="block-breaks">Block Breaks</h3>
+<p>Requires a minimum number of block breaks. This is tracked by RankForge's own <code>BlockBreakTracker</code> — an exact atomic counter incremented on every <code>BlockBreakEvent</code>. It is <strong>not</strong> based on the approximated <code>MINE_BLOCK</code> vanilla statistic.</p>
+<pre class="wiki-code"><code class="language-yaml">required-block-breaks: 10000</code></pre>
+<div class="wiki-callout tip"><p>Block break counts are flushed to storage at the interval set by <code>tracker.block-break-flush-ticks</code> in <code>config.yml</code>. Data is always safe on server shutdown (a final flush is performed).</p></div>
+<hr>
+<h3 id="bukkit-statistic">Bukkit Statistic</h3>
+<p>Requires any untyped <code>Bukkit.Statistic</code> enum value to meet a minimum.</p>
+<pre class="wiki-code"><code class="language-yaml">required-statistic-id: "FISH_CAUGHT"
+required-statistic-value: 100</code></pre>
+<p>A full list of valid statistic names is available in the <a href="https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Statistic.html" target="_blank" rel="noopener noreferrer">Bukkit Statistic Javadoc</a>. Only <strong>untyped</strong> statistics (those that don't require a material or entity type parameter) are supported by this built-in field. For typed statistics, use the Custom Requirements API.</p>
+<hr>
+<h3 id="quests">Quests</h3>
+<p>Requires completion of one or more quest IDs. Each quest ID is translated to a permission node: <code>rankforge.quest.completed.&lt;questId&gt;</code>. If the player has that permission, the quest is considered complete.</p>
+<pre class="wiki-code"><code class="language-yaml">required-quests:
+  - "tutorial_complete"
+  - "first_dungeon"</code></pre>
+<p>Grant the permission when a player finishes a quest in your quest plugin:</p>
+<pre class="wiki-code"><code class="language-bash">/lp user Steve permission set rankforge.quest.completed.tutorial_complete true</code></pre>
+<hr>
+<h3 id="world-lock">World Lock</h3>
+<p>Requires the player to currently be in one of the listed worlds when they attempt to rank up.</p>
+<pre class="wiki-code"><code class="language-yaml">required-worlds:
+  - "world"
+  - "world_nether"</code></pre>
+<p>Leave the list empty (or omit the field) to allow ranking up from any world.</p>
+<hr>
+<h3 id="items">Items</h3>
+<p>Requires specific items and quantities to be present in the player's inventory. Items are <strong>not consumed</strong> by RankForge — add a command reward to consume them if desired.</p>
+<pre class="wiki-code"><code class="language-yaml">required-items:
+  DIAMOND: 10
+  IRON_INGOT: 64
+  NETHERITE_INGOT: 1</code></pre>
+<p>The key is a <code>Bukkit.Material</code> name (uppercase). Only material and amount are checked — item names, lore, and NBT are ignored.</p>
+<hr>
+<h3 id="custom-requirements-api">Custom Requirements (API)</h3>
+<p>Third-party plugins can register custom requirement types using the <code>CustomRequirementRegistry</code>. See <a href="/wiki/api/#developer-api">Developer API</a> for implementation details.</p>
+<pre class="wiki-code"><code class="language-yaml"># In ranks.yml — after registering via the API
+# (Custom requirements are evaluated programmatically;
+#  see CustomRequirementRegistry.addRankRequirement())</code></pre>
+<hr></section>
+<section class="wiki-section"><h2 id="rank-rewards">Rank Rewards</h2>
+<p>Rewards are applied the moment a player successfully ranks up. Multiple reward types are applied simultaneously.</p>
+<h3 id="command-rewards">Command Rewards</h3>
+<p>A list of console commands executed at rankup. Use <code>%player%</code> as the placeholder for the player's name.</p>
+<pre class="wiki-code"><code class="language-yaml">commands:
+  - "lp user %player% group set veteran"
+  - "give %player% GOLDEN_APPLE 5"
+  - "eco give %player% 500"
+  - "broadcast %player% just ranked up!"</code></pre>
+<div class="wiki-callout tip"><p>Commands are run synchronously on the main thread. For commands from plugins that support async dispatch, this is always safe.</p></div>
+<hr>
+<h3 id="permission-rewards">Permission Rewards</h3>
+<p>Permissions listed in the <code>permissions</code> field are applied to the player when they hold that rank, and removed when they move to the next rank. With LuckPerms installed, they are applied as transient (session) nodes via the LuckPerms API. Without LuckPerms, they are granted via a Bukkit <code>PermissionAttachment</code>.</p>
+<pre class="wiki-code"><code class="language-yaml">permissions:
+  - "essentials.sethome.multiple.3"
+  - "server.veteran"</code></pre>
+<div class="wiki-callout important"><p>These permissions represent what the player has <strong>while at this rank</strong>, not one-time grants. For permanent grants (e.g., LuckPerms group membership), use a <code>commands</code> entry instead: <code>"lp user %player% group add veteran"</code>.</p></div>
+<hr>
+<h3 id="announcement-rewards">Announcement Rewards</h3>
+<p>Configured globally in <code>config.yml</code> under <code>announcements.rankup</code>:</p>
+<ul><li><strong>Chat broadcast</strong> — sent to all online players</li><li><strong>Full-screen title</strong> — shown to the ranking-up player</li><li><strong>Action bar</strong> — shown to the ranking-up player</li></ul>
+<p>All three are configurable and can be individually disabled.</p>
+<hr>
+<h3 id="boss-bar">Boss Bar</h3>
+<p>A boss bar is automatically shown to the player on rankup (configurable in <code>cosmetic.bossbar</code>). A progress variant is also available via the API.</p>
+<hr>
+<h3 id="particle-trail">Particle Trail</h3>
+<p>A timed particle trail spawns around the player immediately after a rankup. It auto-expires after a short duration. The particle type and behavior are controlled by <code>cosmetic.particles</code> in <code>config.yml</code>.</p>
+<p>Under server load (LOW performance mode), particles are suppressed automatically by the TPS monitor.</p>
+<hr>
+<h3 id="tablist-update">Tablist Update</h3>
+<p>The player's tab-list display name is updated to include their new rank's <code>chat-prefix</code> as soon as they rank up.</p>
+<hr></section></div>
+            <footer class="wiki-footer">
+                <div class="footer-content">
+                    <span>RankForge documentation · official guide</span>
+                    <div class="social-links">
+                        <a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer" aria-label="RankForge on GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+<footer class="site-footer"><div class="container"><div class="row g-4"><div class="col-lg-6"><img src="/assets/img/logo.png" alt="RankForge" width="164" height="22"><p class="mt-3">Custom GUI rank progression for Paper and Spigot servers.</p></div><div class="col-6 col-sm-4 col-lg-2"><h2>Project</h2><ul><li><a href="/">Home</a></li><li><a href="/#showcase">Screenshots</a></li><li><a href="/editor/">Rank editor</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Wiki</h2><ul><li><a href="/wiki/">Getting started</a></li><li><a href="/wiki/commands/">Commands</a></li><li><a href="/wiki/configuration/">Configuration</a></li><li><a href="/wiki/api/">API</a></li></ul></div><div class="col-6 col-sm-4 col-lg-2"><h2>Community</h2><ul><li><a href="https://github.com/JoshuaOP/RankForge" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://github.com/JoshuaOP/RankForge/issues" target="_blank" rel="noopener noreferrer">Issues</a></li><li><a href="https://bstats.org/plugin/bukkit/RankForge/31704" target="_blank" rel="noopener noreferrer">bStats</a></li><li><a href="https://www.spigotmc.org/resources/%E2%9C%A6rankforge-%E2%9A%A1-advanced-custom-gui-rank-system-requirements.134929/" target="_blank" rel="noopener noreferrer">SpigotMC</a></li></ul></div></div><p class="legal">&copy; 2026 RankForge. Developed by JoshuaOP. Licensed under <a href="/LICENSE">MIT</a>. Not affiliated with Mojang or Microsoft.</p></div></footer>
+<button class="btn btn-primary to-top" id="toTop" type="button" aria-label="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<script src="/assets/lib/bootstrap.bundle.min.js" defer></script>
+<script src="/js/main.js" defer></script>
+<script src="/wiki/search-index.js" defer></script>
+<script src="/wiki/wiki.js" defer></script>
+</body>
+</html>
